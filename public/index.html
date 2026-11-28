@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mônica Franco Veículos</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=League+Spartan:wght@400;700;900&family=Lora:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Quarta página: degradê do preto até um dourado mais escuro */
+    .onde-estamos {
+      padding: 40px 0 90px 0;
+      background: linear-gradient(180deg,
+        #0A0A0A 0%,
+        #2A2007 18%,
+        #6B500C 40%,
+        #A27B14 62%,
+        #B8901C 82%,
+        #8C6A0E 100%);
+    }
+    .onde-estamos .titulo-secao { color: var(--branco); }
+    a.contato-item.rede { align-items: center; color: inherit; transition: 0.3s ease; }
+    a.contato-item.rede:hover { opacity: .85; transform: translateX(4px); }
+    .rede .contato-info { flex: 1; min-width: 0; padding-top: 0; }
+    .rede .contato-info p { overflow-wrap: anywhere; }
+    .rede .seta { margin-left: auto; margin-right: 8px; flex-shrink: 0; color: var(--dourado); font-size: 1.3rem; }
+
+    /* Texto por cima do vídeo (segunda página) */
+    .video-overlay p {
+      font-family: 'League Spartan', sans-serif;
+      font-weight: 900; font-size: 4.1cqw; letter-spacing: .2em;
+      white-space: nowrap;
+    }
+
+    /* Sem rodapé visível */
+    .footer { padding: 0; border: 0; min-height: 0; }
+
+    /* Vídeo da logo: sem faixa preta e sem piscar */
+    .video-logo { display: block; background: #0A0A0A; }
+
+    /* ===== ANIMAÇÃO DE ENTRADA ===== */
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes surgir {
+      from { opacity: 0; transform: scale(.94); }
+      to   { opacity: 1; transform: none; }
+    }
+    .topo-video   { animation: surgir 1.4s ease .1s backwards; }
+    .frase        { animation: subir .9s ease .9s backwards; }
+    .btn-ouro     { animation: subir .9s ease 1.15s backwards; }
+    .btn-linha    { animation: subir .9s ease 1.4s backwards; }
+    .transicao .titulo-destaque { animation: subir .9s ease 1.7s backwards; }
+
+    /* ===== ANIMAÇÃO AO ROLAR (só páginas 3 e 4) ===== */
+    .revelar { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+    .revelar.visivel { opacity: 1; transform: none; }
+
+    /* ===== SETINHA PARA DESCER (só na segunda página) ===== */
+    #dica-descer {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      z-index: 50; width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(10, 10, 10, 0.72); border: 1.5px solid var(--dourado);
+      color: var(--dourado); font-size: 1.6rem; cursor: pointer;
+      opacity: 0; pointer-events: none; transition: opacity .5s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #dica-descer.on { opacity: 1; pointer-events: auto; }
+    #dica-descer i { animation: quicar 1.4s ease-in-out infinite; }
+    @keyframes quicar {
+      0%, 100% { transform: translateY(-3px); }
+      50%      { transform: translateY(5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topo-video, .frase, .btn-ouro, .btn-linha, .transicao .titulo-destaque { animation: none; }
+      .revelar { opacity: 1; transform: none; transition: none; }
+      #dica-descer i { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRIMEIRA TELA (HERO) -->
+  <section class="hero">
+    
+    <!-- ÁREA DO VÍDEO NO TOPO -->
+    <div class="topo-video">
+      <video autoplay muted loop playsinline preload="auto" disablepictureinpicture class="video-logo" id="video-topo">
+        <source src="videos/fundo-loop.mp4" type="video/mp4">
+        <source src="videos/fundo-loop.webm" type="video/webm">
+        <source src="videos/fundo.webm" type="video/webm">
+      </video>
+    </div>
+
+    <!-- CONTEÚDO ABAIXO DO VÍDEO -->
+    <div class="conteudo-baixo">
+      <p class="frase">O primeiro passo pro seu sonho</p>
+      
+      <a class="btn btn-ouro" href="https://wa.me/5585991556548" target="_blank">
+        <i class="ph ph-whatsapp-logo"></i>
+        FALAR COMIGO
+      </a>
+      
+      <a class="btn btn-linha" href="#sobre">SABER MAIS</a>
+    </div>
+  </section>
+
+  <!-- TRANSIÇÃO (ESPIADINHA) -->
+  <section id="sobre" class="transicao">
+    <h2 class="titulo-destaque">QUEM É A MÔNICA FRANCO?</h2>
+  </section>
+
+  <!-- SEÇÃO SOBRE MIM -->
+  <section class="sobre">
+    <div class="container">
+      <div class="video-wrapper">
+        <!-- Começa mudo (exigência dos navegadores) e liga o som sozinho assim que a pessoa tocar na página -->
+        <video autoplay muted loop playsinline class="video-sonhos" id="video-sonhos">
+          <source src="videos/sonhos.mp4" type="video/mp4">
+          <source src="videos/sonhos.webm" type="video/webm">
+        </video>
+
+        <div class="video-overlay">
+          <p>4 ANOS DE HISTÓRIA</p>
+        </div>
+
+        <!-- Botão de áudio (embaixo, à direita do vídeo) -->
+        <button id="btn-audio-sonhos" class="btn-audio" type="button" aria-label="Ativar som">
+          <i class="ph ph-speaker-slash"></i>
+        </button>
+      </div>
+      
+      <div class="sobre-texto">
+        <p>Minha história foi construída com muito trabalho, dedicação e vontade de crescer. Ao longo do caminho, conheci pessoas, realizei sonhos e aprendi que vender um carro vai muito além de fechar um negócio. É fazer parte de uma conquista, muitas vezes, esperada por anos. E é isso que me motiva a continuar todos os dias.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO BENEFÍCIOS -->
+  <section class="beneficios" id="beneficios">
+    <div class="container">
+      <h2 class="titulo-secao">POR QUE COMPRAR COM A MÔNICA FRANCO?</h2>
+      
+      <div class="beneficios-lista">
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="ph ph-handshake"></i></div>
+          <div class="beneficio-texto">
+            <h3>TRANSPARÊNCIA E AGILIDADE!</h3>
+            <p>Atendimento claro, rápido e sem complicação.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item destaque">
+          <div class="beneficio-icon"><i class="ph ph-shield-check"></i></div>
+          <div class="beneficio-texto">
+            <h3>MAIS SEGURANÇA NA SUA COMPRA!</h3>
+            <p>Garantia para peças do motor e caixa de marcha.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="ph ph-tag"></i></div>
+          <div class="beneficio-texto">
+            <h3>CONDIÇÕES QUE FAZEM A DIFERENÇA!</h3>
+            <p>Taxas reduzidas e promoções exclusivas para você!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO REDES SOCIAIS -->
+  <section class="onde-estamos" id="onde-estamos">
+    <div class="container">
+      <h2 class="titulo-secao">FALE COMIGO</h2>
+      <p class="subtitulo">Escolha por onde você quer falar comigo.</p>
+
+      <div class="contato-lista">
+        <a class="contato-item rede" href="https://instagram.com/monicafrancoveiculos" target="_blank" rel="noopener">
+          <div class="contato-icon"><i class="ph ph-instagram-logo"></i></div>
+          <div class="contato-info">
+            <span class="contato-label">INSTAGRAM</span>
+            <p>@monicafrancoveiculos</p>
+          </div>
+          <i class="ph ph-arrow-up-right seta"></i>
+        </a>
+
+        <a class="contato-item rede" href="https://wa.me/5585991556548" target="_blank" rel="noopener">
+          <div class="contato-icon"><i class="ph ph-whatsapp-logo"></i></div>
+          <div class="contato-info">
+            <span class="contato-label">WHATSAPP</span>
+            <p>(85) 99155-6548</p>
+          </div>
+          <i class="ph ph-arrow-up-right seta"></i>
+        </a>
+
+        <a class="contato-item rede" href="https://www.tiktok.com/@monica.franco.vec4" target="_blank" rel="noopener">
+          <div class="contato-icon"><i class="ph ph-tiktok-logo"></i></div>
+          <div class="contato-info">
+            <span class="contato-label">TIKTOK</span>
+            <p>@monica.franco.vec4</p>
+          </div>
+          <i class="ph ph-arrow-up-right seta"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><span id="year" hidden></span></footer>
+
+  <!-- Setinha para descer -->
+  <button id="dica-descer" type="button" aria-label="Descer para ver mais"><i class="ph ph-caret-double-down"></i></button>
+
+  <script src="js/script.js"></script>
+
+  <!-- Animação ao rolar (só páginas 3 e 4), na ordem de cima para baixo -->
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const alvos = document.querySelectorAll('.titulo-secao, .beneficio-item, .rede');
+      const io = new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          el.classList.add('visivel');
+          setTimeout(() => { el.style.transitionDelay = ''; }, 1600);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      alvos.forEach((el) => {
+        el.classList.add('revelar');
+        const pos = Array.prototype.indexOf.call(el.parentElement.children, el);
+        el.style.transitionDelay = (pos * 0.15) + 's';
+        io.observe(el);
+      });
+    })();
+  </script>
+
+  <!-- Setinha: aparece 3 s depois de tocar em SABER MAIS, só na segunda página -->
+  <script>
+    (function () {
+      const botao = document.querySelector('.btn-linha');
+      const dica  = document.getElementById('dica-descer');
+      const pg2   = document.querySelector('.transicao');
+      const pg3   = document.querySelector('.beneficios');
+      if (!botao || !dica || !pg2 || !pg3) return;
+      let timer = null, ativa = false, inicioY = 0;
+
+      function naSegunda() {
+        const h = window.innerHeight;
+        return pg2.getBoundingClientRect().top < h * 0.5 &&
+               pg3.getBoundingClientRect().top > h * 0.65;
+      }
+      function atualizar() {
+        if (!ativa) return;
+        if (window.scrollY > inicioY + 150) { ativa = false; dica.classList.remove('on'); return; }
+        dica.classList.toggle('on', naSegunda());
+      }
+      botao.addEventListener('click', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          ativa = true;
+          inicioY = window.scrollY;
+          atualizar();
+        }, 3000);
+      });
+      window.addEventListener('scroll', atualizar, { passive: true });
+      dica.addEventListener('click', () => {
+        ativa = false;
+        dica.classList.remove('on');
+        pg3.scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

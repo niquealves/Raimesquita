@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mônica Franco Veículos</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=League+Spartan:wght@400;700;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- PRIMEIRA TELA (HERO) -->
+  <section class="hero">
+    
+    <!-- VÍDEO 3D NO TOPO -->
+    <div class="topo-video">
+      <video autoplay muted loop playsinline preload="auto" class="video-logo">
+        <source src="videos/fundo-loop.mp4" type="video/mp4">
+        <source src="videos/fundo-loop.webm" type="video/webm">
+        <source src="videos/fundo.webm" type="video/webm">
+      </video>
+    </div>
+
+    <div class="conteudo-baixo">
+      <p class="frase">O primeiro passo pro seu sonho</p>
+      
+      <a class="btn btn-ouro" href="https://wa.me/5585991556548" target="_blank">
+        <i class="ph ph-whatsapp-logo"></i>
+        FALAR COMIGO
+      </a>
+      
+      <a class="btn btn-linha" href="#sobre">SABER MAIS</a>
+    </div>
+  </section>
+
+  <!-- TRANSIÇÃO -->
+  <section id="sobre" class="transicao">
+    <h2 class="titulo-destaque">QUEM É A MÔNICA FRANCO?</h2>
+  </section>
+
+  <!-- SEÇÃO SOBRE MIM (COM O VÍDEO DE SONHOS) -->
+  <section class="sobre">
+    <div class="container">
+      <div class="video-wrapper">
+        <!-- VÍDEO DE SONHOS -->
+        <video autoplay muted loop playsinline class="video-sonhos">
+          <source src="videos/sonhos.mp4" type="video/mp4">
+          <source src="videos/sonhos.webm" type="video/webm">
+        </video>
+        <div class="video-overlay">
+          <p>SONHOS REALIZADOS</p>
+        </div>
+      </div>
+      
+      <div class="sobre-texto">
+        <p>Minha história foi construída com muito trabalho, dedicação e vontade de crescer. Ao longo do caminho, conheci pessoas, realizei sonhos e aprendi que vender um carro vai muito além de fechar um negócio. É fazer parte de uma conquista, muitas vezes, esperada por anos. E é isso que me motiva a continuar todos os dias.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO BENEFÍCIOS -->
+  <section class="beneficios" id="beneficios">
+    <div class="container">
+      <h2 class="titulo-secao">POR QUE COMPRAR COM A MÔNICA FRANCO?</h2>
+      
+      <div class="beneficios-lista">
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="ph ph-handshake"></i></div>
+          <div class="beneficio-texto">
+            <h3>TRANSPARÊNCIA E AGILIDADE!</h3>
+            <p>Atendimento claro, rápido e sem complicação.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item destaque">
+          <div class="beneficio-icon"><i class="ph ph-shield-check"></i></div>
+          <div class="beneficio-texto">
+            <h3>MAIS SEGURANÇA NA SUA COMPRA!</h3>
+            <p>Garantia para peças do motor e caixa de marcha.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="ph ph-tag"></i></div>
+          <div class="beneficio-texto">
+            <h3>CONDIÇÕES QUE FAZEM A DIFERENÇA!</h3>
+            <p>Taxas reduzidas e promoções exclusivas para você!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO REDES SOCIAIS -->
+  <section class="onde-estamos" id="onde-estamos">
+    <div class="container">
+      <h2 class="titulo-secao">FALE COMIGO</h2>
+      <p class="subtitulo">Escolha por onde você quer falar comigo.</p>
+
+      <div class="contato-lista">
+        <a class="contato-item rede" href="https://instagram.com/monicafrancoveiculos" target="_blank" rel="noopener">
+          <div class="contato-icon"><i class="ph ph-instagram-logo"></i></div>
+          <div class="contato-info">
+            <span class="contato-label">INSTAGRAM</span>
+            <p>@monicafrancoveiculos</p>
+          </div>
+          <i class="ph ph-arrow-up-right seta"></i>
+        </a>
+
+        <a class="contato-item rede" href="https://wa.me/5585991556548" target="_blank" rel="noopener">
+          <div class="contato-icon"><i class="ph ph-whatsapp-logo"></i></div>
+          <div class="contato-info">
+            <span class="contato-label">WHATSAPP</span>
+            <p>(85) 99155-6548</p>
+          </div>
+          <i class="ph ph-arrow-up-right seta"></i>
+        </a>
+
+        <a class="contato-item rede" href="https://www.tiktok.com/@monica.franco.vec4" target="_blank" rel="noopener">
+          <div class="contato-icon"><i class="ph ph-tiktok-logo"></i></div>
+          <div class="contato-info">
+            <span class="contato-label">TIKTOK</span>
+            <p>@monica.franco.vec4</p>
+          </div>
+          <i class="ph ph-arrow-up-right seta"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><span id="year" hidden></span></footer>
+
+  <button id="dica-descer" type="button" aria-label="Descer para ver mais"><i class="ph ph-caret-double-down"></i></button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

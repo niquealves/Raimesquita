@@ -1,0 +1,13 @@
+{
+  "name": "monica-veiculos",
+  "version": "1.0.0",
+  "description": "Landing page da Mônica Veículos",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}
